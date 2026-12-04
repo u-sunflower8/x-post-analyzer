@@ -4,6 +4,7 @@ import { OwnPostTable } from "@/components/own-posts/OwnPostTable";
 import { CsvUploadDialog } from "@/components/own-posts/CsvUploadDialog";
 import { ScreenshotImportDialog } from "@/components/own-posts/ScreenshotImportDialog";
 import { FetchFromXDialog } from "@/components/own-posts/FetchFromXDialog";
+import { ArchiveGuide } from "@/components/own-posts/ArchiveGuide";
 import type { OwnPostListItem } from "@/types/own-post";
 
 /** The table shows 3 lines of text at most, so there is no need to ship the full post. */
@@ -41,6 +42,8 @@ export default async function OwnPostsPage() {
           <ScreenshotImportDialog />
         </div>
       </div>
+
+      <ArchiveGuide />
 
       <OwnPostTable posts={posts} />
     </div>

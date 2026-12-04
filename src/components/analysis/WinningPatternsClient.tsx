@@ -18,10 +18,17 @@ const CATEGORY_ICONS: Record<WinningPatternCategory, typeof Clock> = {
   growth: TrendingUp,
 };
 
-export function WinningPatternsClient({ initialAnalysis }: { initialAnalysis: OwnPostAnalysis | null }) {
+export function WinningPatternsClient({
+  initialAnalysis,
+  initialDrafts = [],
+}: {
+  initialAnalysis: OwnPostAnalysis | null;
+  /** The latest saved drafts for this analysis, shown without pressing 生成. */
+  initialDrafts?: PostDraft[];
+}) {
   const [analysis, setAnalysis] = useState<OwnPostAnalysis | null>(initialAnalysis);
   const [loadingAnalysis, setLoadingAnalysis] = useState(false);
-  const [drafts, setDrafts] = useState<PostDraft[]>([]);
+  const [drafts, setDrafts] = useState<PostDraft[]>(initialDrafts);
   const [loadingDrafts, setLoadingDrafts] = useState(false);
 
   async function runAnalysis(force: boolean) {

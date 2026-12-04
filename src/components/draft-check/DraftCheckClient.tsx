@@ -11,6 +11,8 @@ import { THEME_LABELS } from "@/lib/own-posts/themes";
 import type { CheckStatus, DraftCheckResult } from "@/lib/own-posts/draft-check";
 import type { ImproveDraftResponse } from "@/lib/openai/schemas";
 import type { OwnPostTheme } from "@/types/own-post";
+import { XPostPreview } from "@/components/x-preview/XPostPreview";
+import { lineBreakSummary, textStats } from "@/lib/x-text/xText";
 
 const AUTO = "auto";
 const UNSET = "unset";
@@ -103,6 +105,7 @@ export function DraftCheckClient() {
   }
 
   const length = Array.from(text.trim()).length;
+  const xCount = textStats(text).xCount;
 
   return (
     <div className="space-y-6">
@@ -143,7 +146,9 @@ export function DraftCheckClient() {
                 ))}
               </SelectContent>
             </Select>
-            <span className="text-xs text-muted-foreground">{length}字</span>
+            <span className="text-xs text-muted-foreground">
+              {length}字（X上では{xCount}字）
+            </span>
             <Button className="ml-auto" onClick={() => runCheck()} disabled={checking || length === 0}>
               {checking ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
               チェックする
@@ -154,6 +159,8 @@ export function DraftCheckClient() {
           </p>
         </CardContent>
       </Card>
+
+      {text.trim() && <XPostPreview text={text} onTextChange={setText} />}
 
       {result && (
         <>
@@ -268,6 +275,7 @@ export function DraftCheckClient() {
                       <p className="text-xs font-medium text-primary">案{i + 1}</p>
                       <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground">{rewrite.text}</p>
                       <p className="text-xs text-muted-foreground">変えたところ：{rewrite.point}</p>
+                      <LineBreakNote text={rewrite.text} />
                       <div className="flex gap-2">
                         <Button size="sm" variant="outline" onClick={() => copyToClipboard(rewrite.text)}>
                           <Copy className="h-3.5 w-3.5" />
@@ -287,5 +295,20 @@ export function DraftCheckClient() {
         </>
       )}
     </div>
+  );
+}
+
+/** A one-line note on whether a phone would wrap any line of the post by itself. */
+function LineBreakNote({ text }: { text: string }) {
+  const { wrapping, splitting } = lineBreakSummary(text);
+  const { xCount, overLimit } = textStats(text);
+  return (
+    <p className={`text-xs ${splitting > 0 || overLimit ? "text-chart-2" : "text-chart-3"}`}>
+      X上で{xCount}字
+      {overLimit && "（140字超え）"}／
+      {wrapping === 0
+        ? "スマホでも、自分で入れた改行の位置のまま表示されます"
+        : `スマホで勝手に折り返される行が${wrapping}行${splitting > 0 ? `（うち${splitting}行は単語の途中）` : ""}。「この案をチェック」でプレビューと直し方を見られます`}
+    </p>
   );
 }

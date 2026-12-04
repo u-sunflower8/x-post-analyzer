@@ -1,13 +1,15 @@
-import { getLatestOwnPostAnalysis } from "@/lib/db/queries";
+import { getLatestDraftByAnalysisId, getLatestOwnPostAnalysis } from "@/lib/db/queries";
 
 export const dynamic = "force-dynamic";
-import { ownPostAnalysisRowToAnalysis } from "@/lib/db/mappers";
+import { ownPostAnalysisRowToAnalysis, ownPostDraftRowToDrafts } from "@/lib/db/mappers";
 import { WinningPatternsClient } from "@/components/analysis/WinningPatternsClient";
 
 export default async function AnalysisPage() {
   const data = await getLatestOwnPostAnalysis();
 
   const initialAnalysis = data ? ownPostAnalysisRowToAnalysis(data) : null;
+  const draftRow = initialAnalysis ? await getLatestDraftByAnalysisId(initialAnalysis.id) : null;
+  const initialDrafts = draftRow ? ownPostDraftRowToDrafts(draftRow).result.drafts : [];
 
   return (
     <div className="mx-auto max-w-4xl px-6 py-10">
@@ -17,7 +19,7 @@ export default async function AnalysisPage() {
           自分の投稿全体から、伸びる投稿の共通点をAIが抽出します。
         </p>
       </div>
-      <WinningPatternsClient initialAnalysis={initialAnalysis} />
+      <WinningPatternsClient initialAnalysis={initialAnalysis} initialDrafts={initialDrafts} />
     </div>
   );
 }
