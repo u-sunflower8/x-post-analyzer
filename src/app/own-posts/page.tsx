@@ -3,7 +3,6 @@ import { ownPostRowToOwnPost } from "@/lib/db/mappers";
 import { OwnPostTable } from "@/components/own-posts/OwnPostTable";
 import { CsvUploadDialog } from "@/components/own-posts/CsvUploadDialog";
 import { ScreenshotImportDialog } from "@/components/own-posts/ScreenshotImportDialog";
-import { FetchFromXDialog } from "@/components/own-posts/FetchFromXDialog";
 import { ArchiveGuide } from "@/components/own-posts/ArchiveGuide";
 import type { OwnPostListItem } from "@/types/own-post";
 
@@ -37,7 +36,6 @@ export default async function OwnPostsPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <FetchFromXDialog />
           <CsvUploadDialog />
           <ScreenshotImportDialog />
         </div>

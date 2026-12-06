@@ -123,7 +123,7 @@ export function OwnPostTable({ posts }: { posts: OwnPostListItem[] }) {
   if (posts.length === 0) {
     return (
       <div className="rounded-lg border border-dashed border-border bg-white py-16 text-center text-sm text-muted-foreground">
-        投稿がまだありません。Xから自動取得するか、CSV/スクショから追加してください。
+        投稿がまだありません。Xのデータアーカイブか、CSV／スクショから追加してください。
       </div>
     );
   }

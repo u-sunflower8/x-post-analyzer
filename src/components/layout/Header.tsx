@@ -4,11 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const NAV_ITEMS = [
+  { href: "/draft-check", label: "投稿案チェック" },
   { href: "/", label: "バズ検索" },
   { href: "/dashboard", label: "ダッシュボード" },
   { href: "/own-posts", label: "自分の投稿" },
   { href: "/analysis", label: "勝ちパターン分析" },
-  { href: "/draft-check", label: "投稿案チェック" },
 ];
 
 export function Header() {

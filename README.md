@@ -52,10 +52,10 @@ npm run dev
 | `/` | バズ投稿検索・ランキング |
 | `/posts/[id]` | バズ投稿の詳細・AI分析・投稿案生成 |
 | `/dashboard` | 自分の投稿のKPIダッシュボード（時間帯・曜日・文字数ごとの傾向、テーマ別・1行目の型別の成績表） |
-| `/own-posts` | 自分の投稿一覧（テーマ・1行目の型での絞り込み、投稿日・いいね・リポストでの並び替え、CSVアップロード・スクショ取込・Xから自動取得） |
+| `/own-posts` | 自分の投稿一覧（テーマ・1行目の型での絞り込み、投稿日・いいね・リポストでの並び替え、CSVアップロード・スクショ取込。「Xから自動取得」ボタンは2026-12に外した。API `/api/own-posts/fetch-x` は残っている） |
 | `/own-posts/[id]` | 自分の投稿の詳細・改善提案 |
-| `/analysis` | 自分の投稿の勝ちパターン分析・そこからの投稿案生成。「ChatGPTで投稿案を作る」欄は、成績入りの頼む文をコピー→ChatGPTアプリに貼る→返事（JSON）を貼り戻して保存、の流れで、OpenAI APIを使わない（無料・スマホ向け。`src/lib/own-posts/chatgptDrafts.ts`、`/api/own-drafts`）。「AIで作る（有料）」ボタンはOpenAI APIを使う |
-| `/draft-check` | 投稿案チェック：書いた投稿案を過去の投稿の実績と比べて採点（無料・ルールベース）、似た過去投稿の表示、AIによる書き直し案3つ（OpenAI・有料・ボタンを押したときだけ）。入力中の投稿案は、Xのタイムライン表示・詳細表示（スマホ／PC）のプレビューと、X上の文字数（全角1・半角0.5・URL 11.5、上限140）・構成比率・改行位置のチェックをその場で表示する（`src/lib/x-text/xText.ts`、`src/components/x-preview/XPostPreview.tsx`） |
+| `/analysis` | 自分の投稿の勝ちパターン分析（投稿案づくりは`/draft-check`の下に移した） |
+| `/draft-check` | 投稿案チェック（メニューの一番左）：画面の下に「投稿案を作る」欄があり、ChatGPTアプリ経由（無料、`src/lib/own-posts/chatgptDrafts.ts`・`/api/own-drafts`）かOpenAI API（有料）で作った投稿案を保存・一覧し、「この案をチェック」で上の欄に入れて採点できる（`src/components/drafts/DraftsSection.tsx`）。書いた投稿案を過去の投稿の実績と比べて採点（無料・ルールベース）、似た過去投稿の表示、AIによる書き直し案3つ（OpenAI・有料・ボタンを押したときだけ）。入力中の投稿案は、Xのタイムライン表示・詳細表示（スマホ／PC）のプレビューと、X上の文字数（全角1・半角0.5・URL 11.5、上限140）・構成比率・改行位置のチェックをその場で表示する（`src/lib/x-text/xText.ts`、`src/components/x-preview/XPostPreview.tsx`） |
 
 ### デザイン
 

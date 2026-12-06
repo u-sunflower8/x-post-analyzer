@@ -13,6 +13,7 @@ import type { ImproveDraftResponse } from "@/lib/openai/schemas";
 import type { OwnPostTheme } from "@/types/own-post";
 import { XPostPreview } from "@/components/x-preview/XPostPreview";
 import { lineBreakSummary, textStats } from "@/lib/x-text/xText";
+import { DraftsSection, type DraftsSectionData } from "@/components/drafts/DraftsSection";
 
 const AUTO = "auto";
 const UNSET = "unset";
@@ -35,7 +36,7 @@ function formatDate(iso: string | null) {
   return new Date(iso).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric" });
 }
 
-export function DraftCheckClient() {
+export function DraftCheckClient({ drafts }: { drafts?: DraftsSectionData | null }) {
   const [text, setText] = useState("");
   const [theme, setTheme] = useState<OwnPostTheme | typeof AUTO>(AUTO);
   const [hour, setHour] = useState<string>(UNSET);
@@ -293,6 +294,14 @@ export function DraftCheckClient() {
             </CardContent>
           </Card>
         </>
+      )}
+
+      {drafts ? (
+        <DraftsSection {...drafts} onCheck={applyRewrite} />
+      ) : (
+        <p className="border-t border-border pt-8 text-sm text-muted-foreground">
+          投稿案を作るには、先に「勝ちパターン分析」で分析を実行してください。
+        </p>
       )}
     </div>
   );
