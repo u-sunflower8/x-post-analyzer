@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { WINNING_PATTERN_CATEGORY_LABELS } from "@/lib/openai/labels";
 import type { AnalyzeResponse, PostDraft, WinningPatternCategory } from "@/types/own-post";
 import type { OwnPostAnalysis } from "@/lib/db/mappers";
+import { ChatGptDrafts } from "./ChatGptDrafts";
 
 const CATEGORY_ICONS: Record<WinningPatternCategory, typeof Clock> = {
   timing: Clock,
@@ -21,10 +22,13 @@ const CATEGORY_ICONS: Record<WinningPatternCategory, typeof Clock> = {
 export function WinningPatternsClient({
   initialAnalysis,
   initialDrafts = [],
+  chatGptStats = "",
 }: {
   initialAnalysis: OwnPostAnalysis | null;
   /** The latest saved drafts for this analysis, shown without pressing 生成. */
   initialDrafts?: PostDraft[];
+  /** The account's numbers for the ChatGPT request (built on the server). */
+  chatGptStats?: string;
 }) {
   const [analysis, setAnalysis] = useState<OwnPostAnalysis | null>(initialAnalysis);
   const [loadingAnalysis, setLoadingAnalysis] = useState(false);
@@ -117,18 +121,24 @@ export function WinningPatternsClient({
             );
           })}
 
-          <div className="rounded-lg border border-border p-5">
-            <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-sm font-medium text-secondary-foreground">この勝ちパターンから投稿案を作る</h3>
-              <Button onClick={() => runGenerate(drafts.length > 0)} disabled={loadingDrafts} size="sm">
+          <div className="space-y-4 rounded-lg border border-border p-4 sm:p-5">
+            {analysis && chatGptStats && (
+              <ChatGptDrafts analysisId={analysis.id} stats={chatGptStats} drafts={drafts} onSaved={setDrafts} />
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-medium text-secondary-foreground">
+                投稿案{drafts.length > 0 ? `（${drafts.length}本・新しい順）` : ""}
+              </h3>
+              <Button onClick={() => runGenerate(drafts.length > 0)} disabled={loadingDrafts} size="sm" variant="outline">
                 {loadingDrafts ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Wand2 className="h-3.5 w-3.5" />}
-                {drafts.length > 0 ? "再生成" : "生成"}
+                {drafts.length > 0 ? "AIで作り直す（有料）" : "AIで作る（有料）"}
               </Button>
             </div>
 
             {drafts.length > 0 && (
               <div className="space-y-3">
-                {drafts.map((draft) => (
+                {[...drafts].reverse().map((draft) => (
                   <Card key={draft.id} className="border-border">
                     <CardContent className="space-y-2 pt-6">
                       <p className="whitespace-pre-wrap text-sm text-foreground">{draft.text}</p>
