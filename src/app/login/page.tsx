@@ -32,7 +32,7 @@ export default async function LoginPage({
   return (
     <div className="mx-auto max-w-md px-4 py-12 sm:py-16">
       <div className="mb-8">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">ログイン</h1>
+        <h1 className="text-[1.6rem] font-extrabold tracking-tight text-foreground">ログイン</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           このアプリは、登録した端末からだけ開けます。
         </p>

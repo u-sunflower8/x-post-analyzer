@@ -59,7 +59,7 @@ export function DraftsSection({
 
   return (
     <section className="space-y-4 border-t border-border pt-8" aria-labelledby="drafts-heading">
-      <h2 id="drafts-heading" className="text-lg font-semibold tracking-tight text-foreground">
+      <h2 id="drafts-heading" className="text-xl font-extrabold tracking-tight text-foreground">
         投稿案を作る
       </h2>
 

@@ -22,7 +22,7 @@ const HOURS = Array.from({ length: 24 }, (_, h) => h);
 
 const STATUS_STYLE: Record<CheckStatus, { icon: typeof CheckCircle2; className: string; label: string }> = {
   good: { icon: CheckCircle2, className: "text-chart-3", label: "良い" },
-  ok: { icon: CircleDot, className: "text-star", label: "まずまず" },
+  ok: { icon: CircleDot, className: "text-muted-foreground", label: "まずまず" },
   improve: { icon: CircleAlert, className: "text-chart-2", label: "改善" },
 };
 

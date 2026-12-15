@@ -12,7 +12,7 @@ export default async function DevicesPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
       <div className="mb-8">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">端末</h1>
+        <h1 className="text-[1.6rem] font-extrabold tracking-tight text-foreground">端末</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           このアプリを開ける端末の一覧です。ここにない端末からは開けません。
         </p>

@@ -18,8 +18,9 @@ Read `README.md` first: setup, environment variables, and why things are the way
 - Database scripts dry-run by default. Show the dry-run output, then add `--apply` only when it looks right.
 - Never delete anything on X itself. `delete-own-posts.mjs` only removes rows from this app.
 - Commit and push to `master` deploys to production (Vercel).
-- Only registered passkeys get in (`src/proxy.ts`). To check pages locally, run `next start` with a throwaway `ADMIN_PASSWORD` and register a Chrome virtual authenticator (CDP `WebAuthn.addVirtualAuthenticator`). Local and production share one database: delete any test passkey afterwards and leave `enrollment_open` as you found it.
+- Only registered passkeys get in (`src/proxy.ts`). To check pages locally: while enrollment is open, register a Chrome virtual authenticator (CDP `WebAuthn.addVirtualAuthenticator`); while it is closed, insert a dummy `passkeys` row (public_key 'none') and sign a session cookie with the local `SESSION_SECRET` (HMAC-SHA256, format in `src/lib/auth/token.ts`). Local and production share one database: delete the test row afterwards and leave `enrollment_open` as you found it.
 - 「Xで開く」 opens X's post screen with the text filled in (`OpenInXButton`). X has no API for drafts.
+- Look: X's light theme (white, black ink, #666, 15% hairlines, #141414 pill buttons, black-bar tabs, X blue only for links/focus), with the rounded font M PLUS Rounded 1c. Tokens are in `src/app/globals.css`; the mark is `BrandMark` (also `src/app/icon.svg` and `src/app/apple-icon.tsx`).
 - Japanese text in the UI breaks at phrase boundaries (`word-break: auto-phrase`). Drafts keep each line within about 20 full-width characters (`src/lib/openai/lineBreakRule.ts`).
 
 ## Routine jobs (run on the PC, with `.env.local` present)

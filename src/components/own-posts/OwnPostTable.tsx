@@ -75,7 +75,7 @@ function SortableHead({
   const active = sortKey === column;
   const Arrow = sortDir === "desc" ? ArrowDown : ArrowUp;
   return (
-    <TableHead className="text-right">
+    <TableHead className="text-right max-sm:hidden">
       <button
         type="button"
         onClick={() => onSort(column)}
@@ -193,11 +193,11 @@ export function OwnPostTable({ posts }: { posts: OwnPostListItem[] }) {
         )}
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-border bg-white">
+      <div className="overflow-hidden rounded-xl border border-border bg-white">
         <Table>
           <TableHeader>
             <TableRow className="bg-muted/60 hover:bg-muted/60">
-              <TableHead className="w-[42%]">投稿</TableHead>
+              <TableHead className="sm:w-[42%]">投稿</TableHead>
               <SortableHead
                 label="いいね"
                 column="likeCount"
@@ -212,9 +212,9 @@ export function OwnPostTable({ posts }: { posts: OwnPostListItem[] }) {
                 sortDir={sortDir}
                 onSort={handleHeaderSort}
               />
-              <TableHead className="text-right">返信</TableHead>
-              <TableHead className="text-right">表示回数</TableHead>
-              <TableHead className="w-10" />
+              <TableHead className="text-right max-sm:hidden">返信</TableHead>
+              <TableHead className="text-right max-sm:hidden">表示回数</TableHead>
+              <TableHead className="w-10 max-sm:hidden" />
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -244,29 +244,44 @@ export function OwnPostTable({ posts }: { posts: OwnPostListItem[] }) {
                       </span>
                     )}
                   </div>
+                  {/* Phones: the counts sit under the text, like the action row of an X post. */}
+                  <div className="mt-2 flex items-center gap-5 text-xs text-muted-foreground sm:hidden">
+                    <span className="inline-flex items-center gap-1">
+                      <Heart className="h-3.5 w-3.5" />
+                      {formatCount(post.likeCount)}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <Repeat2 className="h-3.5 w-3.5" />
+                      {formatCount(post.repostCount)}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <MessageCircle className="h-3.5 w-3.5" />
+                      {formatCount(post.replyCount)}
+                    </span>
+                  </div>
                 </TableCell>
-                <TableCell className="text-right text-sm text-secondary-foreground">
+                <TableCell className="text-right text-sm text-secondary-foreground max-sm:hidden">
                   <span className="inline-flex items-center gap-1">
                     <Heart className="h-3.5 w-3.5 text-muted-foreground/80" />
                     {formatCount(post.likeCount)}
                   </span>
                 </TableCell>
-                <TableCell className="text-right text-sm text-secondary-foreground">
+                <TableCell className="text-right text-sm text-secondary-foreground max-sm:hidden">
                   <span className="inline-flex items-center gap-1">
                     <Repeat2 className="h-3.5 w-3.5 text-muted-foreground/80" />
                     {formatCount(post.repostCount)}
                   </span>
                 </TableCell>
-                <TableCell className="text-right text-sm text-secondary-foreground">
+                <TableCell className="text-right text-sm text-secondary-foreground max-sm:hidden">
                   <span className="inline-flex items-center gap-1">
                     <MessageCircle className="h-3.5 w-3.5 text-muted-foreground/80" />
                     {formatCount(post.replyCount)}
                   </span>
                 </TableCell>
-                <TableCell className="text-right text-sm text-secondary-foreground">
+                <TableCell className="text-right text-sm text-secondary-foreground max-sm:hidden">
                   {post.impressionCount !== null ? formatCount(post.impressionCount) : "—"}
                 </TableCell>
-                <TableCell>
+                <TableCell className="max-sm:hidden">
                   {post.url && (
                     <a
                       href={post.url}

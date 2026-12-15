@@ -30,6 +30,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-star: var(--star);
+  --color-link: var(--link);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -51,42 +52,48 @@
 
 :root {
   --font-sans: var(--font-rounded);
-  /* Palette and type follow the FIRE診断 app (fire-diagnosis) so the two feel like one brand. */
-  --background: #f5e6d1; /* warm beige */
-  --foreground: #4a3728; /* soft brown ink */
-  --card: #fffdf9; /* ivory white */
-  --card-foreground: #4a3728;
-  --popover: #fffdf9;
-  --popover-foreground: #4a3728;
-  --primary: #c8813f; /* warm orange-brown (くまさん) */
-  --primary-foreground: #fffdf9;
-  --secondary: #f0e2c4; /* cream */
-  --secondary-foreground: #6b5636;
-  --muted: #eddcbf;
-  --muted-foreground: #9c8465;
-  --accent: #f0e2c4;
-  --accent-foreground: #6b5636;
-  --star: #f2c14e;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #e8d2ab;
-  --input: #e8d2ab;
-  --ring: #c8813f;
-  --chart-1: #c8813f;
-  --chart-2: #f0977e;
-  --chart-3: #9cc6a0;
-  --chart-4: #e8c77e;
-  --chart-5: #d98b5f;
-  --radius: 0.75rem;
-  --sidebar: #fffdf9;
-  --sidebar-foreground: #4a3728;
-  --sidebar-primary: #c8813f;
-  --sidebar-primary-foreground: #fffdf9;
-  --sidebar-accent: #f0e2c4;
-  --sidebar-accent-foreground: #6b5636;
-  --sidebar-border: #e8d2ab;
-  --sidebar-ring: #c8813f;
+  /*
+   * Monochrome like X's light theme (measured on x.com, 2026-12):
+   * pure white page, pure black ink, #666 for secondary text, hairlines at 15% black,
+   * near-black (#141414) pill buttons, and X blue only for links and focus.
+   * The rounded Japanese face (M PLUS Rounded 1c) stays: it is this app's own voice.
+   */
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #141414;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f2f2;
+  --secondary-foreground: #333333;
+  --muted: #f2f2f2;
+  --muted-foreground: #666666;
+  --accent: #ebebeb;
+  --accent-foreground: #000000;
+  --star: #ffd400;
+  --link: #1d9bf0;
+  --destructive: #f4212e;
+  --border: rgb(0 0 0 / 0.15);
+  --input: rgb(0 0 0 / 0.15);
+  --ring: #1d9bf0;
+  /* X's own signal colors: blue, red, green, yellow, purple */
+  --chart-1: #1d9bf0;
+  --chart-2: #f4212e;
+  --chart-3: #00ba7c;
+  --chart-4: #ffd400;
+  --chart-5: #7856ff;
+  --radius: 0.7143rem; /* cards (radius-xl) land on X's 16px */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #000000;
+  --sidebar-primary: #141414;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f2f2f2;
+  --sidebar-accent-foreground: #000000;
+  --sidebar-border: rgb(0 0 0 / 0.15);
+  --sidebar-ring: #1d9bf0;
 }
-
 .dark {
   --background: #3a2c2a;
   --foreground: #f8e9e4;
@@ -134,56 +141,15 @@
     word-break: auto-phrase; /* Chrome: break at natural Japanese phrase boundaries */
     overflow-wrap: anywhere; /* still allow breaking unbreakable long strings */
   }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p, li {
+    text-wrap: pretty;
+  }
   html {
     font-family: var(--font-sans), "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN",
       "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
-  }
-
-  /* kawaii watercolor wash */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    pointer-events: none;
-    background:
-      radial-gradient(34% 26% at 10% 8%, rgba(240, 226, 196, 0.65), transparent 70%),
-      radial-gradient(28% 22% at 92% 14%, rgba(200, 129, 63, 0.18), transparent 70%),
-      radial-gradient(36% 28% at 14% 92%, rgba(240, 151, 126, 0.22), transparent 70%),
-      radial-gradient(32% 26% at 90% 88%, rgba(255, 253, 249, 0.7), transparent 70%);
-    filter: blur(50px);
-  }
-
-  /* soft sparkle dots */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.45;
-    background-image:
-      radial-gradient(circle, rgba(255, 255, 255, 0.95) 1px, transparent 1.6px),
-      radial-gradient(circle, rgba(255, 255, 255, 0.75) 1px, transparent 1.6px);
-    background-size: 160px 160px, 100px 100px;
-    background-position: 0 0, 55px 70px;
-    animation: kawaii-twinkle 7s ease-in-out infinite;
-  }
-
-  @keyframes kawaii-twinkle {
-    0%,
-    100% {
-      opacity: 0.3;
-    }
-    50% {
-      opacity: 0.6;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    body::after {
-      animation: none;
-    }
   }
 
   /* soft-edged illustration: a true circle with a wide, blurred fade instead of a hard boundary */

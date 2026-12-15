@@ -59,7 +59,7 @@ export function SearchDashboard() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-10">
       <div className="mb-8">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">投稿検索</h1>
+        <h1 className="text-[1.6rem] font-extrabold tracking-tight text-foreground">投稿検索</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           条件を指定してXの投稿を検索し、エンゲージメントスコアでランキングします。
         </p>

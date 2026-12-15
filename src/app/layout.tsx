@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist_Mono, M_PLUS_Rounded_1c } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { Header } from "@/components/layout/Header";
@@ -19,8 +19,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "X Buzz Analyzer",
+  title: "Buzz Analyzer",
   description: "Xのバズ投稿を検索・分析し、構造を抽象化してオリジナル投稿案を生成する",
+  // Added to the iPhone home screen, it opens full screen like an app.
+  appleWebApp: { capable: true, title: "Buzz", statusBarStyle: "default" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
