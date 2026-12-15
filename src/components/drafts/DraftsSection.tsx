@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ChatGptDrafts } from "@/components/analysis/ChatGptDrafts";
 import type { PostDraft } from "@/types/own-post";
+import { OpenInXButton } from "@/components/x-preview/OpenInXButton";
 
 /** What the server hands to the drafts section (serializable). */
 export type DraftsSectionData = {
@@ -93,6 +94,7 @@ export function DraftsSection({
                     <Copy className="h-3.5 w-3.5" />
                     コピー
                   </Button>
+                  <OpenInXButton text={draft.text} />
                 </div>
               </CardContent>
             </Card>

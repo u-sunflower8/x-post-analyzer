@@ -1,20 +1,37 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { SESSION_COOKIE, readSession } from "@/lib/auth/token";
+import { passkeyExists } from "@/lib/db/passkeys";
 
-export function proxy(request: NextRequest) {
-  const authHeader = request.headers.get("authorization");
+/** Pages and APIs anyone may reach: the sign-in page and the passkey ceremony. */
+function isPublic(pathname: string) {
+  return pathname === "/login" || pathname.startsWith("/api/auth/");
+}
 
-  if (authHeader?.startsWith("Basic ")) {
-    const [, password] = atob(authHeader.slice(6)).split(":");
-    if (password === process.env.ADMIN_PASSWORD) {
-      return NextResponse.next();
-    }
+/**
+ * Only devices with a registered passkey get in. A device signs in once on /login
+ * and then carries a signed session cookie; removing the device in /devices
+ * shuts it out on its next request.
+ */
+export async function proxy(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+  if (isPublic(pathname)) return NextResponse.next();
+
+  let signedIn = false;
+  try {
+    const session = await readSession(request.cookies.get(SESSION_COOKIE)?.value);
+    signedIn = session !== null && (await passkeyExists(session.cid));
+  } catch (error) {
+    console.error("session check failed", error);
   }
+  if (signedIn) return NextResponse.next();
 
-  return new NextResponse("Authentication required", {
-    status: 401,
-    headers: { "WWW-Authenticate": 'Basic realm="x-buzz-analyzer"' },
-  });
+  if (pathname.startsWith("/api/")) {
+    return NextResponse.json({ error: "ログインが必要です" }, { status: 401 });
+  }
+  const login = new URL("/login", request.url);
+  if (pathname !== "/") login.searchParams.set("next", pathname + search);
+  return NextResponse.redirect(login);
 }
 
 export const config = {

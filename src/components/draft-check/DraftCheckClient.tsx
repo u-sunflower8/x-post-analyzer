@@ -14,6 +14,7 @@ import type { OwnPostTheme } from "@/types/own-post";
 import { XPostPreview } from "@/components/x-preview/XPostPreview";
 import { lineBreakSummary, textStats } from "@/lib/x-text/xText";
 import { DraftsSection, type DraftsSectionData } from "@/components/drafts/DraftsSection";
+import { OpenInXButton } from "@/components/x-preview/OpenInXButton";
 
 const AUTO = "auto";
 const UNSET = "unset";
@@ -150,13 +151,16 @@ export function DraftCheckClient({ drafts }: { drafts?: DraftsSectionData | null
             <span className="text-xs text-muted-foreground">
               {length}字（X上では{xCount}字）
             </span>
-            <Button className="ml-auto" onClick={() => runCheck()} disabled={checking || length === 0}>
+            <div className="ml-auto flex gap-2">
+            <OpenInXButton text={text} size="default" variant="outline" />
+            <Button onClick={() => runCheck()} disabled={checking || length === 0}>
               {checking ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
               チェックする
             </Button>
+            </div>
           </div>
           <p className="text-xs text-muted-foreground">
-            チェックは、あなたの過去の投稿の実績と比べて行います。AIは使わないので無料です。
+            チェックは、あなたの過去の投稿の実績と比べて行います。AIは使わないので無料です。「Xで開く」を押すと、本文が入った投稿画面が開きます。閉じるときに「下書きを保存」を選ぶと、Xの下書きに入ります。
           </p>
         </CardContent>
       </Card>
@@ -286,6 +290,7 @@ export function DraftCheckClient({ drafts }: { drafts?: DraftsSectionData | null
                           <Search className="h-3.5 w-3.5" />
                           この案をチェック
                         </Button>
+                        <OpenInXButton text={rewrite.text} variant="outline" />
                       </div>
                     </div>
                   ))}

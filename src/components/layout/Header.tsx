@@ -9,10 +9,12 @@ const NAV_ITEMS = [
   { href: "/dashboard", label: "ダッシュボード" },
   { href: "/own-posts", label: "自分の投稿" },
   { href: "/analysis", label: "勝ちパターン分析" },
+  { href: "/devices", label: "端末" },
 ];
 
 export function Header() {
   const pathname = usePathname();
+  const signingIn = pathname === "/login";
 
   return (
     <header className="sticky top-0 z-10 border-b border-border/70 bg-background/80 backdrop-blur-md">
@@ -25,7 +27,7 @@ export function Header() {
             X Buzz Analyzer
           </span>
         </Link>
-        <nav className="-mr-4 flex min-w-0 items-center gap-1 overflow-x-auto pr-4 [scrollbar-width:none] sm:mr-0 sm:gap-2 sm:pr-0">
+        {!signingIn && <nav className="-mr-4 flex min-w-0 items-center gap-1 overflow-x-auto pr-4 [scrollbar-width:none] sm:mr-0 sm:gap-2 sm:pr-0">
           {NAV_ITEMS.map((item) => {
             const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
             return (
@@ -42,7 +44,7 @@ export function Header() {
               </Link>
             );
           })}
-        </nav>
+        </nav>}
       </div>
     </header>
   );
