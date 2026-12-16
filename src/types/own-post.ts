@@ -183,6 +183,8 @@ export interface PostDraft {
   text: string;
   rationale: string;
   basedOnPattern: string;
+  /** Set when the owner marks the draft as posted on X (ISO time); null or absent = not posted yet. */
+  postedAt?: string | null;
 }
 
 export interface GenerateOwnResponse {

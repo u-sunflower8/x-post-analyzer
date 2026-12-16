@@ -32,3 +32,32 @@ export async function POST(request: Request) {
   const inserted = await insertOwnPostDraft(analysis.id, { ...(previous?.result ?? {}), drafts: [...kept, ...added] });
   return NextResponse.json({ drafts: ownPostDraftRowToDrafts(inserted).result.drafts, added: added.length });
 }
+
+/**
+ * Marks a saved draft as posted on X, or back to not posted. Like POST, it writes a new
+ * drafts row (the page always reads the newest one), so earlier rows stay as history.
+ */
+export async function PATCH(request: Request) {
+  const body = (await request.json().catch(() => ({}))) as {
+    analysisId?: string;
+    draftId?: string;
+    posted?: boolean;
+  };
+  if (!body.analysisId || !body.draftId || typeof body.posted !== "boolean") {
+    return NextResponse.json({ error: "投稿案の指定が正しくありません" }, { status: 400 });
+  }
+
+  const previous = await getLatestDraftByAnalysisId(body.analysisId);
+  if (!previous) {
+    return NextResponse.json({ error: "投稿案が見つかりません" }, { status: 404 });
+  }
+  const drafts = ownPostDraftRowToDrafts(previous).result.drafts;
+  if (!drafts.some((d) => d.id === body.draftId)) {
+    return NextResponse.json({ error: "投稿案が見つかりません" }, { status: 404 });
+  }
+
+  const postedAt = body.posted ? new Date().toISOString() : null;
+  const updated = drafts.map((d) => (d.id === body.draftId ? { ...d, postedAt } : d));
+  const inserted = await insertOwnPostDraft(body.analysisId, { ...(previous.result ?? {}), drafts: updated });
+  return NextResponse.json({ drafts: ownPostDraftRowToDrafts(inserted).result.drafts });
+}

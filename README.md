@@ -59,7 +59,7 @@ npm run dev
 | `/login` | ログイン（パスキー）と、新しい端末の登録 |
 | `/devices` | 登録済みの端末の一覧・削除、新しい端末の登録の受付／締め切り、ログアウト |
 | `/analysis` | 自分の投稿の勝ちパターン分析（投稿案づくりは`/draft-check`の下に移した） |
-| `/draft-check` | 投稿案チェック（メニューの一番左）：画面の下に「投稿案を作る」欄があり、ChatGPTアプリ経由（無料、`src/lib/own-posts/chatgptDrafts.ts`・`/api/own-drafts`）かOpenAI API（有料）で作った投稿案を保存・一覧し、「この案をチェック」で上の欄に入れて採点できる（`src/components/drafts/DraftsSection.tsx`）。書いた投稿案を過去の投稿の実績と比べて採点（無料・ルールベース）、似た過去投稿の表示、AIによる書き直し案3つ（OpenAI・有料・ボタンを押したときだけ）。入力中の投稿案は、Xのタイムライン表示・詳細表示（スマホ／PC）のプレビューと、X上の文字数（全角1・半角0.5・URL 11.5、上限140）・構成比率・改行位置のチェックをその場で表示する（`src/lib/x-text/xText.ts`、`src/components/x-preview/XPostPreview.tsx`） |
+| `/draft-check` | 投稿案チェック（メニューの一番左）：画面の下に「投稿案を作る」欄があり、ChatGPTアプリ経由（無料、`src/lib/own-posts/chatgptDrafts.ts`・`/api/own-drafts`。「コピーしてChatGPTを開く」→返事をコピー→「貼り付けて保存」の2タップ）かOpenAI API（有料）で作った投稿案を保存し、「この案をチェック」で上の欄に入れて採点できる（`src/components/drafts/DraftsSection.tsx`）。**保存した投稿案がそのまま下書き箱**になる（2026-12〜）。Xには下書きのAPIがなく、XアプリをURLで開いた画面では「下書きを保存」が出ないことがあるため、Xの下書きは使わない。投稿するときに「Xで開く」で投稿し、「投稿した」を押すと下の「投稿済み」に移る（`postedAt`、`PATCH /api/own-drafts`）。書いた投稿案を過去の投稿の実績と比べて採点（無料・ルールベース）、似た過去投稿の表示、AIによる書き直し案3つ（OpenAI・有料・ボタンを押したときだけ）。入力中の投稿案は、Xのタイムライン表示・詳細表示（スマホ／PC）のプレビューと、X上の文字数（全角1・半角0.5・URL 11.5、上限140）・構成比率・改行位置のチェックをその場で表示する（`src/lib/x-text/xText.ts`、`src/components/x-preview/XPostPreview.tsx`） |
 
 ### デザイン
 

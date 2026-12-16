@@ -4,8 +4,9 @@ import { Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 /**
- * Opens X's post screen with the text filled in. X has no API for drafts, so this is
- * the way in: from there the owner posts, or closes it and chooses 「下書きを保存」.
+ * Opens X's post screen with the text filled in, to post right away. X has no API for its
+ * drafts, and the X app does not reliably offer 「下書きを保存」 on a screen opened this way, so
+ * drafts are kept in this app's draft box (DraftsSection) instead.
  * On a phone it tries the X app first and falls back to the web page.
  */
 export function openInX(text: string) {
