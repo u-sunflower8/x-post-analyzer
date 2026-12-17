@@ -50,6 +50,11 @@ export async function markPasskeyUsed(id: string, counter: number): Promise<void
   await sql`update passkeys set counter = ${counter}, last_used_at = now() where id = ${id}`;
 }
 
+export async function renamePasskey(id: string, deviceName: string): Promise<void> {
+  const sql = getSql();
+  await sql`update passkeys set device_name = ${deviceName} where id = ${id}`;
+}
+
 export async function deletePasskey(id: string): Promise<void> {
   const sql = getSql();
   await sql`delete from passkeys where id = ${id}`;

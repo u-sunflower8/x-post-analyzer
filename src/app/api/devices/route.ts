@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { deletePasskey, setEnrollmentOpen } from "@/lib/db/passkeys";
+import { deletePasskey, renamePasskey, setEnrollmentOpen } from "@/lib/db/passkeys";
 import { currentSession, jsonError } from "@/lib/auth/server";
 
 /** Removes a registered device. The device in use cannot remove itself. */
@@ -13,9 +13,19 @@ export async function DELETE(request: NextRequest) {
   return NextResponse.json({ ok: true });
 }
 
-/** Opens or closes registering new devices with the password. */
+/** Renames a device ({ id, name }), or opens or closes registering new devices ({ enrollmentOpen }). */
 export async function PATCH(request: NextRequest) {
-  const { enrollmentOpen } = (await request.json()) as { enrollmentOpen?: boolean };
+  const { enrollmentOpen, id, name } = (await request.json()) as {
+    enrollmentOpen?: boolean;
+    id?: string;
+    name?: string;
+  };
+  if (id !== undefined) {
+    const trimmed = (name ?? "").trim().slice(0, 40);
+    if (!trimmed) return jsonError("名前を入れてください", 400);
+    await renamePasskey(id, trimmed);
+    return NextResponse.json({ ok: true, name: trimmed });
+  }
   if (typeof enrollmentOpen !== "boolean") return jsonError("値が正しくありません", 400);
   await setEnrollmentOpen(enrollmentOpen);
   return NextResponse.json({ ok: true, enrollmentOpen });
