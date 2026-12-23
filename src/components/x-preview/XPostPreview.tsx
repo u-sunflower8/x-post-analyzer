@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import {
   BarChart2,
   BadgeCheck,
@@ -119,12 +119,34 @@ function nowLabel() {
 
 const PROFILE = { name: "あなた", handle: "your_account" };
 
+/**
+ * How much to shrink a `frame`-wide preview so it fits its container. On a phone the 390px
+ * frame is wider than the screen; shrinking it as a whole (CSS zoom) keeps the lines wrapping
+ * where X would wrap them, and the whole post stays in view without scrolling sideways.
+ */
+function useFitScale(frame: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => setScale(Math.min(1, el.clientWidth / frame));
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [frame]);
+  return { ref, scale };
+}
+
 export function XPostPreview({ text, onTextChange }: { text: string; onTextChange?: (value: string) => void }) {
   const [device, setDevice] = useState<Device>("phone");
   const stats = useMemo(() => textStats(text), [text]);
   const cut = useMemo(() => timelineCut(text), [text]);
   const lines = useMemo(() => checkLines(text, PHONE_LINE_CHARS).filter((l) => l.wraps), [text]);
   const layout = LAYOUT[device];
+  const { ref: fitRef, scale: fitScale } = useFitScale(layout.frame);
+  const frameStyle: React.CSSProperties = { width: layout.frame, maxWidth: "none", zoom: fitScale };
   const timelineText = cut === null ? text.trim() : text.slice(0, cut).trim();
   const fixed = useMemo(() => breakAtPhrases(text), [text]);
   const canFix = onTextChange && fixed !== text;
@@ -167,9 +189,9 @@ export function XPostPreview({ text, onTextChange }: { text: string; onTextChang
               </div>
             </div>
 
-            <div className="overflow-x-auto pt-2">
+            <div ref={fitRef} className="overflow-x-hidden pt-2">
               <TabsContent value="timeline">
-                <div className="rounded-xl border border-[#eff3f4] bg-white px-4 py-3" style={{ width: layout.frame, maxWidth: "none" }}>
+                <div className="rounded-xl border border-[#eff3f4] bg-white px-4 py-3" style={frameStyle}>
                   <div className="flex gap-2">
                     <Avatar name={PROFILE.name} />
                     <div className="min-w-0 flex-1">
@@ -188,7 +210,7 @@ export function XPostPreview({ text, onTextChange }: { text: string; onTextChang
                 </div>
               </TabsContent>
               <TabsContent value="detail">
-                <div className="rounded-xl border border-[#eff3f4] bg-white px-4 py-3" style={{ width: layout.frame, maxWidth: "none" }}>
+                <div className="rounded-xl border border-[#eff3f4] bg-white px-4 py-3" style={frameStyle}>
                   <div className="flex items-center gap-2">
                     <Avatar name={PROFILE.name} />
                     <div className="min-w-0 flex-1">
@@ -210,7 +232,8 @@ export function XPostPreview({ text, onTextChange }: { text: string; onTextChang
               </TabsContent>
             </div>
             <p className="text-xs text-muted-foreground">
-              画面の幅と文字の大きさは、iPhone（幅390px）とPCのXに近づけた目安です。機種や文字サイズの設定で、折り返す位置は少し変わります。</p>
+              画面の幅と文字の大きさは、iPhone（幅390px）とPCのXに近づけた目安です。機種や文字サイズの設定で、折り返す位置は少し変わります。
+              {fitScale < 1 && "画面に収まるように、全体を縮小して表示しています（折り返す位置はそのままです）。"}</p>
           </Tabs>
 
           {/* ---- counts ---- */}
